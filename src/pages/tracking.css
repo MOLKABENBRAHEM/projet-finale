@@ -1,0 +1,43 @@
+.tracking-page {
+  min-height: 100vh;
+  padding: 30px clamp(18px, 5vw, 80px);
+  color: #f8f0e6;
+  background: #100d0b;
+  font-family: Arial, sans-serif;
+}
+
+.tracking-header {
+  margin-bottom: 30px;
+}
+
+.tracking-header h1 {
+  color: #f4a340;
+}
+
+.tracking-card {
+  padding: 22px;
+  margin-bottom: 20px;
+  border: 1px solid #493326;
+  border-radius: 14px;
+  background: #1c1511;
+}
+
+.tracking-card h2 {
+  color: #f4a340;
+}
+
+.tracking-map {
+  width: 100%;
+  min-height: 350px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tracking-page button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #e88932;
+  color: #160e08;
+  cursor: pointer;
+}

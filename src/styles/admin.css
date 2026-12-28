@@ -1,0 +1,3028 @@
+.admin-shell { min-height:100vh; display:grid; grid-template-columns:236px minmax(0,1fr); color:var(--text,#f8f0e6); background:radial-gradient(ellipse at 80% -10%,rgba(181,107,53,.14),transparent 38%),var(--bg,#100d0b); }
+.admin-sidebar { position:sticky; top:0; height:100vh; padding:27px 17px 20px; display:flex; flex-direction:column; border-right:1px solid rgba(217,173,112,.14); background:rgba(20,16,13,.9); }
+.admin-brand { display:flex; align-items:center; gap:11px; padding:5px 13px 42px; color:#e9bd70; font-family:Georgia,serif; font-size:22px; font-weight:900; line-height:.95; letter-spacing:1px; }
+.admin-brand span { color:#fbf2e7; font-size:13px; }
+.admin-side-label,.admin-eyebrow { color:#af8b5d; font-size:9px; font-weight:800; letter-spacing:2px; }
+.admin-side-label { padding:0 13px 12px; }
+.admin-side-link { min-height:45px; padding:0 13px; display:flex; align-items:center; gap:12px; border-radius:8px; color:#a99c8e; font-size:12px; transition:.2s; }
+.admin-side-link:hover,.admin-side-link.active { background:linear-gradient(90deg,rgba(217,173,112,.15),rgba(217,173,112,.04)); color:#f4d7a5; }
+.admin-side-link b { margin-left:auto; width:22px; height:22px; display:grid; place-items:center; border-radius:99px; background:#743b27; color:white; font-size:10px; }
+.admin-side-bottom { margin-top:auto; padding:13px; color:#8e847a; font-size:10px; }
+.admin-live-dot,.status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#51c68a; box-shadow:0 0 13px #51c68a88; }
+.admin-main { min-width:0; width:min(100%,1600px); margin:auto; padding:32px clamp(18px,4vw,58px) 25px; }
+.admin-topbar { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:27px; }
+.admin-topbar h1 { margin:8px 0 5px; font-family:Georgia,serif; font-size:clamp(27px,3vw,38px); letter-spacing:-.7px; }
+.admin-topbar p { color:#a99c8e; font-size:12px; }
+.admin-actions { display:flex; align-items:center; gap:10px; }
+.admin-signout,.admin-refresh { border:1px solid rgba(217,173,112,.25); border-radius:7px; background:#211a15; color:#f0d09a; padding:10px 13px; font-size:11px; cursor:pointer; }
+.admin-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:17px; }
+.admin-kpi { position:relative; overflow:hidden; min-height:137px; padding:18px; border:1px solid rgba(217,173,112,.14); border-radius:12px; background:linear-gradient(145deg,rgba(38,29,22,.96),rgba(24,19,16,.98)); }
+.admin-kpi::after { position:absolute; content:""; width:110px; height:110px; right:-52px; bottom:-59px; border:1px solid rgba(217,173,112,.11); border-radius:50%; box-shadow:0 0 0 16px rgba(217,173,112,.025),0 0 0 34px rgba(217,173,112,.018); }
+.admin-kpi.revenue { background:linear-gradient(145deg,#49301e,#211811); }
+.admin-kpi small,.admin-kpi strong,.admin-kpi > span:not(.kpi-icon) { display:block; }
+.admin-kpi small { color:#bcae9d; font-size:11px; }
+.admin-kpi strong { margin:12px 0 7px; color:#ffe1ad; font-family:Georgia,serif; font-size:28px; }
+.admin-kpi > span:not(.kpi-icon) { color:#988b7e; font-size:10px; }
+.kpi-icon { position:absolute; z-index:1; top:17px; right:17px; color:#e9bd70; font-size:19px; }
+.admin-dashboard-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr); gap:15px; margin-bottom:16px; }
+.admin-panel { min-width:0; margin:0 0 16px; padding:20px; border:1px solid rgba(217,173,112,.14); border-radius:12px; background:linear-gradient(150deg,rgba(29,24,20,.97),rgba(19,16,14,.97)); }
+.admin-panel-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:17px; }
+.admin-panel-head h2 { margin-top:6px; font-family:Georgia,serif; font-size:18px; }
+.admin-total-pill { padding:8px 11px; border:1px solid rgba(217,173,112,.18); border-radius:6px; color:#e8c58f; background:rgba(217,173,112,.07); font-size:10px; white-space:nowrap; }
+.admin-chart { height:190px; padding:5px 2px 0; display:flex; align-items:stretch; justify-content:space-around; gap:10px; }
+.admin-chart-col { min-width:0; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:7px; }
+.admin-chart-col strong { color:#b5a38e; font-size:9px; font-weight:600; }
+.admin-bar-track { width:min(34px,75%); height:126px; display:flex; align-items:flex-end; overflow:hidden; border-radius:5px 5px 2px 2px; background:rgba(255,255,255,.035); }
+.admin-bar-track i { display:block; width:100%; min-height:4px; border-radius:5px 5px 2px 2px; background:linear-gradient(0deg,#9d5831,#f4d398); box-shadow:0 0 16px rgba(218,160,91,.18); }
+.admin-chart-col small { color:#928679; font-size:9px; }
+.admin-status-list { display:grid; gap:11px; padding:3px 0 5px; }
+.admin-status-row { display:flex; align-items:center; gap:10px; color:#b7ab9d; font-size:11px; }
+.admin-status-row b { margin-left:auto; color:#f2dfc3; }
+.status-pending { background:#f0ae4e; }.status-confirmed { background:#58a8ea; }.status-preparing { background:#bf83eb; }.status-ready { background:#62c9ab; }.status-out_for_delivery { background:#ef8051; }.status-delivered { background:#51c68a; }.status-cancelled { background:#de6262; }
+.admin-table-wrap { width:100%; overflow:auto; }
+.admin-table { width:100%; border-collapse:collapse; text-align:left; white-space:nowrap; }
+.admin-table th { padding:11px 12px; border-bottom:1px solid rgba(217,173,112,.17); color:#907f6b; font-size:9px; letter-spacing:1.3px; text-transform:uppercase; }
+.admin-table td { padding:13px 12px; border-bottom:1px solid rgba(255,255,255,.045); color:#c6b9aa; font-size:11px; vertical-align:middle; }
+.admin-table tbody tr:hover { background:rgba(217,173,112,.035); }
+.admin-table td b,.admin-table td small { display:block; }
+.admin-table td b { color:#f3e4d2; font-size:11px; }
+.admin-table td small { max-width:265px; margin-top:5px; overflow:hidden; color:#8e8377; font-size:9px; text-overflow:ellipsis; }
+.admin-money { color:#e8c58f!important; font-weight:800; }
+.admin-select { min-width:112px; padding:7px 8px; border:1px solid rgba(217,173,112,.18); border-radius:6px; outline:none; background:#211a15; color:#ebd7bd; font:inherit; font-size:10px; }
+.status-select { border-color:transparent; }
+.admin-empty,.admin-loading { padding:28px; color:#aa9d8f; text-align:center; font-size:12px; }
+.admin-error { display:flex; justify-content:space-between; gap:15px; margin:0 0 17px; padding:12px 14px; border:1px solid #914a3f; border-radius:8px; color:#ffd1c9; background:#321c18; font-size:12px; }
+.admin-error button { border:0; background:none; color:#ffd1c9; text-decoration:underline; cursor:pointer; }
+.admin-footer { padding:8px 0; color:#786c61; font-size:9px; letter-spacing:1px; text-transform:uppercase; }
+@media(max-width:1050px){.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.admin-shell{display:block}.admin-sidebar{position:relative;height:auto;padding:12px 15px;border-right:0;border-bottom:1px solid rgba(217,173,112,.14)}.admin-brand{padding:0 4px 12px}.admin-side-label,.admin-side-bottom{display:none}.admin-sidebar{display:flex;flex-direction:row;flex-wrap:wrap;gap:5px}.admin-brand{width:100%}.admin-side-link{min-height:36px;padding:0 10px}.admin-main{padding:20px 13px}.admin-topbar{align-items:flex-start;flex-direction:column}.admin-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}.admin-kpis{gap:9px}.admin-kpi{min-height:122px;padding:14px}.admin-kpi strong{font-size:22px}.admin-panel{padding:14px}.admin-panel-head{align-items:flex-start;flex-wrap:wrap}.admin-chart-col strong{font-size:8px}}
+.admin-kpis-wide{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-panel-tools{display:flex;align-items:center;gap:8px}.admin-search,.admin-product-form input,.admin-product-form select,.admin-stock-form input{min-width:0;padding:10px 11px;border:1px solid rgba(217,173,112,.2);border-radius:7px;outline:none;background:#211a15;color:#f3e4d2;font:inherit;font-size:11px}.admin-search{width:min(270px,45vw)}.admin-alert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-alert{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid rgba(217,173,112,.16);border-radius:8px;background:#211a15;color:#cabbab;font-size:11px}.admin-alert b{color:#f1d8b1}.admin-alert span{color:#a99c8e}.admin-alert button,.admin-inline,.admin-quick-actions button{align-self:flex-start;padding:6px 9px;border:1px solid rgba(217,173,112,.2);border-radius:6px;background:#2d2119;color:#efce9c;font-size:10px;cursor:pointer}.alert-waiting,.alert-low_stock{border-color:#a3543e}.alert-new_order{border-color:#477955}.admin-heatmap{overflow:auto}.heat-row{display:grid;grid-template-columns:42px repeat(24,minmax(12px,1fr));gap:3px;align-items:center;margin:3px 0}.heat-row b{color:#b9aa96;font-size:9px}.heat-row i{height:15px;border:1px solid rgba(255,255,255,.025);border-radius:3px;background:rgba(255,255,255,.035)}.heat-head small{color:#938573;text-align:center;font-size:8px}.heat-legend{margin-top:9px;color:#938573;font-size:10px}.admin-rank{display:grid;width:19px;height:19px;place-items:center;border-radius:50%;background:#3a291c;color:#efce9c!important;font-size:9px!important}.admin-quick-actions{display:flex;gap:5px}.admin-quick-actions .danger,.admin-inline.danger{border-color:#7d4037;color:#f3aaa0}.admin-product-form,.admin-stock-form{display:grid;grid-template-columns:1.1fr 1.5fr .8fr .7fr 1.2fr auto auto;gap:8px;margin-bottom:16px}.admin-stock-form{grid-template-columns:1.4fr .8fr .8fr .8fr auto}.admin-check{display:flex;align-items:center;gap:5px;color:#c6b9aa;font-size:10px;white-space:nowrap}.admin-inline{margin-right:5px}.admin-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72)}.admin-modal{width:min(650px,100%);max-height:85vh;overflow:auto;padding:20px;border:1px solid rgba(217,173,112,.25);border-radius:12px;background:#191410;color:#f3e4d2;box-shadow:0 25px 90px #0009}.history-order{display:flex;flex-direction:column;gap:6px;padding:13px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:11px}.history-order small{color:#a99c8e}@media(max-width:1100px){.admin-kpis-wide{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-product-form{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.admin-kpis-wide{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-alert-grid{grid-template-columns:1fr}.admin-panel-tools{width:100%;flex-wrap:wrap}.admin-search{flex:1;width:auto}.admin-product-form,.admin-stock-form{grid-template-columns:1fr 1fr}.admin-product-form input:nth-child(2){grid-column:span 2}}
+/* =========================================================
+   PIZZA PETE'S — ADMIN WOW THEME
+   À COLLER À LA FIN DE src/styles/admin.css
+   Ne change aucune route, donnée ou fonctionnalité.
+   ========================================================= */
+
+.admin-shell {
+  --wow-bg: #080d1c;
+  --wow-panel: rgba(17, 26, 49, .88);
+  --wow-line: rgba(126, 154, 255, .18);
+  --wow-text: #f4f7ff;
+  --wow-muted: #9eaccb;
+  --wow-cyan: #42e8e0;
+  --wow-purple: #9b7cff;
+  --wow-pink: #ff6fb5;
+  --wow-blue: #5d9dff;
+  min-height: 100vh;
+  color: var(--wow-text);
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(103, 75, 255, .22), transparent 35%),
+    radial-gradient(ellipse at 10% 35%, rgba(34, 218, 210, .10), transparent 32%),
+    linear-gradient(135deg, #080d1c 0%, #0c1328 55%, #11152c 100%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.admin-sidebar {
+  background: #E8DCC8 !important;
+  border-right: 1px solid #D2C0A6 !important;
+  box-shadow: 12px 0 45px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(18px);
+}
+
+.admin-brand {
+  color: #49382B !important;
+}
+
+.admin-brand span {
+  color: #49382B !important;
+}
+
+.admin-side-label {
+  color: #80694F !important;
+}
+
+.admin-side-link {
+  color: #49382B !important;
+}
+
+.admin-side-link:hover,
+.admin-side-link.active {
+  background: #CDB99B !important;
+  color: #251B14 !important;
+}
+
+.admin-brand {
+  color: #fff !important;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+/* ===== WOW CHARTS - PIZZA PETE'S ===== */
+
+.admin-chart {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 18px;
+  min-height: 260px;
+  padding: 25px 12px 10px;
+}
+
+.admin-chart-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-chart-col strong {
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admin-bar-track {
+  width: min(48px, 75%);
+  height: 175px;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(255,255,255,.07) !important;
+  box-shadow: inset 0 0 12px rgba(0,0,0,.25);
+}
+
+.admin-bar-track i {
+  display: block;
+  width: 100%;
+  min-height: 5px;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    #48f5df 0%,
+    #438cff 48%,
+    #a16bff 100%
+  ) !important;
+  box-shadow: 0 0 22px rgba(72,245,223,.4);
+  animation: chartRise 1s cubic-bezier(.2,.8,.2,1) both;
+  transform-origin: bottom;
+  transition: filter .3s, box-shadow .3s;
+}
+
+.admin-chart-col:hover .admin-bar-track i {
+  filter: brightness(1.4);
+  box-shadow: 0 0 30px rgba(72,245,223,.7);
+}
+
+.admin-chart-col small {
+  color: #b6c6e8 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@keyframes chartRise {
+  from { transform: scaleY(.05); opacity: .3; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+/* TOP SELLERS */
+
+.admin-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-status-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid rgba(116,150,255,.15);
+  border-radius: 15px;
+  background: linear-gradient(
+    110deg,
+    rgba(67,140,255,.12),
+    rgba(161,107,255,.08)
+  );
+  transition: transform .25s, border-color .25s;
+}
+
+.admin-status-row:hover {
+  transform: translateX(5px);
+  border-color: rgba(72,245,223,.5);
+}
+
+.admin-rank {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #081426 !important;
+  background: linear-gradient(135deg,#48f5df,#a16bff) !important;
+  border-radius: 11px;
+  font-weight: 900;
+}
+
+/* SALES HEATMAP */
+
+.admin-heatmap {
+  padding: 18px;
+  border: 1px solid rgba(116,150,255,.15);
+  border-radius: 18px;
+  background: rgba(5,12,29,.4);
+}
+
+.heat-row {
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.heat-row b {
+  color: #c7d5f2;
+  font-size: 11px;
+}
+
+.heat-row i {
+  min-height: 17px;
+  border-radius: 5px !important;
+  transition: transform .2s, filter .2s, box-shadow .2s;
+}
+
+.heat-row i:hover {
+  transform: scale(1.25);
+  filter: brightness(1.5);
+  box-shadow: 0 0 14px rgba(72,245,223,.65);
+  z-index: 2;
+}
+
+.heat-legend {
+  color: #9eb1d7 !important;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+@media(max-width:700px) {
+  .admin-chart {
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .admin-chart-col {
+    min-width: 55px;
+  }
+
+  .admin-bar-track {
+    height: 140px;
+  }
+
+  .admin-heatmap {
+    overflow-x: auto;
+  }
+}
+
+/* ===== POWER BI STYLE CHARTS ===== */
+
+.admin-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 24px 0;
+}
+
+.admin-charts-grid .chart-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.donut-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 25px 10px;
+  flex-wrap: wrap;
+}
+
+.donut-chart {
+  width: 190px;
+  height: 190px;
+  min-width: 190px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: 0 0 35px rgba(56, 189, 248, 0.12);
+}
+
+.donut-hole {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: #111c2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.donut-hole strong {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.donut-hole span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 150px;
+  flex: 1;
+}
+
+.legend-item {
+  display: grid;
+  grid-template-columns: 10px minmax(70px, 1fr) auto auto;
+  align-items: center;
+  gap: 9px;
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-name {
+  color: #cbd5e1;
+  text-transform: capitalize;
+}
+
+.legend-item strong {
+  color: #fff;
+}
+
+.legend-item small {
+  color: #94a3b8;
+  min-width: 30px;
+  text-align: right;
+}
+
+.power-bars {
+  min-height: 230px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 25px 12px 8px;
+}
+
+.power-bar-col {
+  flex: 1;
+  min-width: 0;
+  height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.power-bar-col strong {
+  color: #cbd5e1;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.power-bar-bg {
+  height: 135px;
+  width: min(32px, 75%);
+  border-radius: 9px;
+  background: rgba(148, 163, 184, 0.10);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.power-bar-bg i {
+  display: block;
+  width: 100%;
+  min-height: 4px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #38bdf8, #6366f1 65%, #a78bfa);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+  animation: barGrow 0.8s ease both;
+}
+
+.power-bar-col small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.power-line-wrap {
+  width: 100%;
+  padding: 18px 8px 0;
+  min-height: 210px;
+}
+
+.power-line-wrap svg {
+  display: block;
+  width: 100%;
+  height: 190px;
+  overflow: visible;
+}
+
+.power-line-wrap circle {
+  transition: r 0.2s ease;
+}
+
+.power-line-wrap circle:hover {
+  r: 10;
+}
+
+.line-labels {
+  display: flex;
+  justify-content: space-around;
+  gap: 5px;
+  padding: 0 12px 15px;
+}
+
+.line-labels span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+@keyframes barGrow {
+  from {
+    height: 0;
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 950px) {
+  .admin-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .donut-layout {
+    gap: 20px;
+  }
+
+  .donut-chart {
+    width: 160px;
+    height: 160px;
+    min-width: 160px;
+  }
+
+  .donut-hole {
+    width: 105px;
+    height: 105px;
+  }
+
+  .donut-hole strong {
+    font-size: 25px;
+  }
+
+  .power-bars {
+    gap: 5px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .power-bar-col strong {
+    font-size: 9px;
+  }
+
+  .line-labels span {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   PREMIUM KPI CARDS - POWER BI STYLE
+========================================= */
+
+.admin-kpis-wide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0;
+}
+
+.admin-kpi {
+  --kpi-color: #38BDF8;
+  --kpi-glow: rgba(56, 189, 248, 0.14);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 165px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background:
+    linear-gradient(145deg, rgba(30, 48, 72, 0.98), rgba(15, 23, 42, 0.98));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admin-kpi::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 155px;
+  height: 155px;
+  right: -48px;
+  top: -65px;
+  border-radius: 50%;
+  background: var(--kpi-glow);
+  filter: blur(3px);
+}
+
+.admin-kpi::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: var(--kpi-color);
+  box-shadow: 0 0 16px var(--kpi-color);
+}
+
+.admin-kpi:hover {
+  transform: translateY(-5px);
+  border-color: var(--kpi-color);
+  box-shadow: 0 18px 38px var(--kpi-glow);
+}
+
+.admin-kpi small {
+  color: #A8B8CC;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.admin-kpi strong {
+  color: #FFFFFF;
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-kpi span {
+  color: #9CAFC4;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Revenue cards */
+.admin-kpi.revenue:nth-child(1) {
+  --kpi-color: #38BDF8;
+  --kpi-glow: rgba(56, 189, 248, 0.16);
+}
+
+.admin-kpi.revenue:nth-child(2) {
+  --kpi-color: #A78BFA;
+  --kpi-glow: rgba(167, 139, 250, 0.16);
+}
+
+.admin-kpi.revenue:nth-child(3) {
+  --kpi-color: #34D399;
+  --kpi-glow: rgba(52, 211, 153, 0.16);
+}
+
+/* Customers */
+.admin-kpi:nth-child(4) {
+  --kpi-color: #FBBF24;
+  --kpi-glow: rgba(251, 191, 36, 0.15);
+}
+
+/* Average basket */
+.admin-kpi:nth-child(5) {
+  --kpi-color: #E879F9;
+  --kpi-glow: rgba(232, 121, 249, 0.15);
+}
+
+/* Needs attention */
+.admin-kpi:nth-child(6) {
+  --kpi-color: #FB7185;
+  --kpi-glow: rgba(251, 113, 133, 0.15);
+}
+
+@media (max-width: 1050px) {
+  .admin-kpis-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .admin-kpis-wide {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .admin-kpi {
+    min-height: 145px;
+    padding: 21px;
+  }
+}
+
+/* ===== NOUVEAU THEME : SUPPRIMER MARRON ET ORANGE ===== */
+
+:root {
+  --admin-text-primary: #F8FAFC;
+  --admin-text-secondary: #CBD5E1;
+  --admin-cyan: #38BDF8;
+  --admin-purple: #A78BFA;
+  --admin-green: #34D399;
+  --admin-pink: #F472B6;
+}
+
+/* Titres */
+.admin-dashboard h1,
+.admin-dashboard h2,
+.admin-dashboard h3,
+.admin-dashboard h4 {
+  color: var(--admin-text-primary) !important;
+}
+
+/* Textes */
+.admin-dashboard p,
+.admin-dashboard span,
+.admin-dashboard label,
+.admin-dashboard small {
+  color: var(--admin-text-secondary);
+}
+
+/* Anciens accents orange et marron */
+.admin-dashboard .highlight,
+.admin-dashboard .accent,
+.admin-dashboard .text-orange,
+.admin-dashboard .text-brown {
+  color: var(--admin-cyan) !important;
+}
+
+/* Liens et éléments interactifs */
+.admin-dashboard a {
+  color: var(--admin-cyan);
+}
+
+.admin-dashboard a:hover {
+  color: var(--admin-purple);
+}
+
+/* Icônes */
+.admin-dashboard svg {
+  color: var(--admin-cyan);
+}
+
+/* =====================================
+   GLOBAL ADMIN THEME - NO MORE BROWN / ORANGE
+===================================== */
+
+.admin-dashboard {
+  --admin-primary: #38BDF8;
+  --admin-secondary: #A78BFA;
+  --admin-success: #34D399;
+  --admin-pink: #F472B6;
+  --admin-text: #F8FAFC;
+  --admin-muted: #CBD5E1;
+  --admin-bg: #0F172A;
+}
+
+/* Tous les textes */
+.admin-dashboard h1,
+.admin-dashboard h2,
+.admin-dashboard h3,
+.admin-dashboard h4,
+.admin-dashboard h5,
+.admin-dashboard h6,
+.admin-dashboard strong,
+.admin-dashboard b {
+  color: var(--admin-text) !important;
+}
+
+.admin-dashboard p,
+.admin-dashboard span,
+.admin-dashboard label,
+.admin-dashboard small,
+.admin-dashboard td,
+.admin-dashboard th {
+  color: var(--admin-muted);
+}
+
+/* Boutons */
+.admin-dashboard button {
+  color: var(--admin-text);
+}
+
+.admin-dashboard button:hover {
+  border-color: var(--admin-primary);
+}
+
+/* Liens */
+.admin-dashboard a {
+  color: var(--admin-primary);
+}
+
+/* Icônes */
+.admin-dashboard svg {
+  color: var(--admin-primary);
+}
+
+/* Anciennes couleurs orange et marron */
+.admin-dashboard .orange,
+.admin-dashboard .brown,
+.admin-dashboard .text-orange,
+.admin-dashboard .text-brown {
+  color: var(--admin-primary) !important;
+}
+
+/* Tableaux */
+.admin-dashboard table th {
+  color: var(--admin-primary) !important;
+}
+
+.admin-dashboard table td {
+  color: var(--admin-muted);
+}
+
+/* Badges */
+.admin-dashboard .badge,
+.admin-dashboard .status-badge {
+  color: var(--admin-text);
+}
+
+/* Champs de formulaire */
+.admin-dashboard input,
+.admin-dashboard select,
+.admin-dashboard textarea {
+  color: var(--admin-text);
+}
+
+/* Sélection de texte */
+.admin-dashboard ::selection {
+  background: #38BDF8;
+  color: #0F172A;
+}
+
+/* =========================================
+   PREMIUM THEME - ALL ADMIN DASHBOARD PANELS
+========================================= */
+
+.admin-dashboard {
+  --panel-bg: #17243A;
+  --panel-border: rgba(148, 163, 184, 0.16);
+  --panel-text: #F8FAFC;
+  --panel-muted: #CBD5E1;
+  --panel-cyan: #38BDF8;
+  --panel-purple: #A78BFA;
+  --panel-green: #34D399;
+  --panel-pink: #F472B6;
+}
+
+/* Tous les cadres et cartes */
+.admin-dashboard .admin-card,
+.admin-dashboard .admin-panel,
+.admin-dashboard .chart-card,
+.admin-dashboard .dashboard-card,
+.admin-dashboard .chart-container,
+.admin-dashboard .section-card,
+.admin-dashboard .management-card,
+.admin-dashboard .inventory-card,
+.admin-dashboard .heatmap-card {
+  background: linear-gradient(145deg, #17243A, #111C30) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important;
+  color: var(--panel-text) !important;
+}
+
+/* Titres des sections */
+.admin-dashboard h2,
+.admin-dashboard h3,
+.admin-dashboard h4 {
+  color: var(--panel-text) !important;
+}
+
+/* Textes dans les cadres */
+.admin-dashboard .admin-card p,
+.admin-dashboard .admin-panel p,
+.admin-dashboard .chart-card p,
+.admin-dashboard .dashboard-card p {
+  color: var(--panel-muted) !important;
+}
+
+/* Tableaux de gestion */
+.admin-dashboard table {
+  background: transparent !important;
+  border-color: var(--panel-border) !important;
+}
+
+.admin-dashboard th {
+  color: var(--panel-cyan) !important;
+}
+
+.admin-dashboard td {
+  color: var(--panel-muted) !important;
+  border-color: var(--panel-border) !important;
+}
+
+/* Boutons */
+.admin-dashboard button {
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.admin-dashboard button:hover {
+  border-color: var(--panel-cyan) !important;
+}
+
+/* Champs */
+.admin-dashboard input,
+.admin-dashboard select,
+.admin-dashboard textarea {
+  background: #0F172A !important;
+  color: var(--panel-text) !important;
+  border-color: var(--panel-border) !important;
+}
+
+/* Effet hover des cadres */
+.admin-dashboard .admin-card:hover,
+.admin-dashboard .admin-panel:hover,
+.admin-dashboard .chart-card:hover,
+.admin-dashboard .dashboard-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  box-shadow: 0 15px 35px rgba(56, 189, 248, 0.08) !important;
+}
+
+/* =========================================================
+   PIZZA PETE'S — ADMIN REDESIGN
+   Modern Italian / premium light theme
+   À AJOUTER TOUT À LA FIN DE src/styles/admin.css
+   Ne modifie ni React, ni les routes, ni les appels API.
+   ========================================================= */
+
+.admin-shell {
+  --admin-bg: #f4f6f2;
+  --admin-surface: #ffffff;
+  --admin-surface-soft: #f8faf7;
+  --admin-border: #e4e9e2;
+  --admin-text: #24352d;
+  --admin-muted: #718078;
+  --admin-green: #1d4939;
+  --admin-green-dark: #15382c;
+  --admin-green-soft: #e8f1eb;
+  --admin-red: #d94a35;
+  --admin-gold: #c69a52;
+  min-height: 100vh;
+  color: var(--admin-text);
+  background: var(--admin-bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Sidebar */
+.admin-shell .admin-sidebar {
+  background: var(--admin-green-dark) !important;
+  border-right: 1px solid rgba(255,255,255,.08) !important;
+  box-shadow: 8px 0 28px rgba(21,56,44,.08);
+}
+.admin-shell .admin-brand { color: #fff !important; }
+.admin-shell .admin-brand span { color: #fff !important; }
+.admin-shell .admin-side-label,
+.admin-shell .admin-eyebrow { color: #b9cdbf !important; }
+.admin-shell .admin-side-link { color: #d0ddd4 !important; border-radius: 10px; }
+/* Remplacer les barres bleues par du vert */
+.admin-shell .admin-bar-track i {
+    background: linear-gradient(
+        180deg,
+        #69B88A 0%,
+        #1D4939 100%
+    ) !important;
+    box-shadow: none !important;
+}
+
+/* Barres des graphiques */
+.admin-shell .admin-chart-col i,
+.admin-shell .admin-chart-bar,
+.admin-shell .recharts-bar-rectangle {
+    fill: #1D4939 !important;
+    background: linear-gradient(
+        180deg,
+        #69B88A,
+        #1D4939
+    ) !important;
+}
+
+/* Couleur des éléments actifs */
+.admin-shell .admin-side-link.active {
+    background: #286448 !important;
+    color: white !important;
+}
+/* Remplacer les fonds bleus/violets par du vert */
+.admin-shell .admin-status-row,
+.admin-shell .admin-top-item,
+.admin-shell .admin-ranking-item,
+.admin-shell .admin-best-seller,
+.admin-shell .admin-seller-row {
+    background: linear-gradient(
+        120deg,
+        #e8f1eb,
+        #d5e7da
+    ) !important;
+    border-color: #c5dccb !important;
+}
+
+/* Petits carrés numérotés */
+.admin-shell .admin-rank {
+    background: linear-gradient(
+        135deg,
+        #65ad7d,
+        #1d4939
+    ) !important;
+}
+
+/* Conserver les couleurs des textes */
+.admin-shell .admin-status-row *,
+.admin-shell .admin-top-item *,
+.admin-shell .admin-ranking-item *,
+.admin-shell .admin-best-seller *,
+.admin-shell .admin-seller-row * {
+    color: inherit;
+}
+/* Graphiques : textes blancs et lisibles */
+.admin-shell .admin-panel h2,
+.admin-shell .admin-panel h3,
+.admin-shell .admin-panel p,
+.admin-shell .admin-panel small,
+.admin-shell .admin-panel span,
+.admin-shell .admin-panel label {
+    color: #FFFFFF !important;
+}
+
+/* Montants et valeurs */
+.admin-shell .admin-total-pill,
+.admin-shell .admin-chart-col strong {
+    color: #FFFFFF !important;
+}
+
+/* Titres secondaires */
+.admin-shell .admin-panel-head h2 {
+    color: #FFFFFF !important;
+}
+
+/* Légendes et jours */
+.admin-shell .admin-chart-col small {
+    color: #E5EAE7 !important;
+}
+/* Revenue histogram : barres vertes */
+.admin-shell .admin-chart-col i {
+    background: linear-gradient(
+        180deg,
+        #69B88A,
+        #1D4939
+    ) !important;
+    box-shadow: none !important;
+    
+}
+/* =========================================================
+   PIZZA PETE'S — ADMIN MANAGEMENT PRO DESIGN
+   À ajouter À LA FIN de src/styles/admin.css
+   Améliore Orders, Menu, Customers et Inventory.
+   Ne modifie ni les données, ni les API, ni les graphiques.
+   ========================================================= */
+
+.admin-shell {
+  --pp-bg: #100d0b;
+  --pp-sidebar: #090807;
+  --pp-panel: #191512;
+  --pp-panel-2: #211a16;
+  --pp-border: rgba(217,154,85,.20);
+  --pp-red: #c9362b;
+  --pp-red-hover: #a92d25;
+  --pp-cream: #fff4e4;
+  --pp-muted: #b9aa9a;
+  --pp-gold: #d99a55;
+  color: var(--pp-cream);
+  background: var(--pp-bg);
+}
+
+/* Layout: espace et hiérarchie */
+.admin-shell .admin-main {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 38px);
+}
+.admin-shell .admin-panel {
+  margin: 0 0 26px;
+  padding: clamp(18px, 2vw, 26px);
+  background: linear-gradient(145deg, #1d1814, #14100e) !important;
+  border: 1px solid var(--pp-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.22) !important;
+}
+/* PIZZA PETE'S — ORDER MANAGEMENT REFINEMENT
+   Ajouter À LA FIN de src/styles/admin.css
+   Ciblé sur les classes réellement présentes dans AdminDashboard.jsx.
+*/
+
+#orders {
+  padding: clamp(22px, 2.4vw, 34px) !important;
+  overflow: hidden;
+}
+
+#orders .admin-panel-head {
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+#orders .admin-panel-head h2 {
+  color: #fff4e4 !important;
+  font-size: clamp(22px, 2vw, 28px) !important;
+  letter-spacing: -.035em;
+  margin-top: 7px !important;
+}
+
+#orders .admin-eyebrow {
+  color: #d99a55 !important;
+  font-size: 10px !important;
+  letter-spacing: .2em !important;
+  font-weight: 800;
+}
+
+#orders .admin-panel-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* =========================================================
+   PIZZA PETE'S — PREMIUM ORDER MANAGEMENT
+   À coller à la FIN de src/styles/admin.css
+   Cible uniquement le panneau #orders.
+   Palette inspirée du site : noir espresso, ivoire, rouge pizza,
+   petites touches vert basilic.
+   ========================================================= */
+
+#orders {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(22px, 2.5vw, 38px) !important;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(190, 57, 42, .10), transparent 32%),
+    linear-gradient(145deg, #1d1713 0%, #15110e 68%, #19130f 100%) !important;
+  border: 1px solid rgba(232, 190, 137, .20) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 22px 65px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,244,228,.035);
+}
+
+#orders::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #b83228 0%, #e0a45e 48%, #477b5c 100%);
+  opacity: .95;
+}
+.admin-sidebar {
+    background: #D8C3A5 !important;
+}
+
+.admin-sidebar .active,
+.admin-sidebar a.active {
+    background: #B99B78 !important;
+    color: #241B16 !important;
+}
+
+.admin-sidebar,
+.admin-sidebar a,
+.admin-sidebar button {
+    color: #241B16;
+}
+
+/* =====================================
+   PIZZA PETE'S — BEIGE SIDEBAR THEME
+===================================== */
+
+/* Sidebar */
+.admin-sidebar {
+  background: #E8DCC8 !important;
+  border-right: 1px solid #D2C0A6 !important;
+}
+
+/* Logo */
+.admin-brand {
+  color: #2C2119 !important;
+}
+
+/* Workspace label */
+.admin-side-label {
+  color: #806B54 !important;
+}
+
+/* Navigation links */
+.admin-side-link {
+  color: #49382B !important;
+  transition: all 0.25s ease;
+}
+
+/* Active navigation */
+.admin-side-link.active {
+  background: #CDB99B !important;
+  color: #251B14 !important;
+  border: 1px solid #BBA583 !important;
+}
+
+/* Hover */
+.admin-side-link:hover {
+  background: #DCCBB2 !important;
+  color: #251B14 !important;
+}
+
+/* Notification badge */
+.admin-side-link b {
+  background: #A94B32 !important;
+  color: #FFFFFF !important;
+}
+
+/* API connected */
+.admin-side-bottom {
+  color: #65513D !important;
+}
+
+.admin-live-dot {
+  background: #56865C !important;
+  box-shadow: 0 0 8px rgba(86, 134, 92, 0.4);
+}
+/* SIDEBAR BEIGE */
+.admin-sidebar {
+    background: #E8DCC8 !important;
+    border-right: 1px solid #D2C0A6 !important;
+}
+
+/* Logo */
+.admin-brand {
+    color: #49382B !important;
+}
+
+.admin-brand span {
+    color: #49382B !important;
+}
+
+/* Workspace */
+.admin-side-label {
+    color: #80694F !important;
+}
+
+/* Tous les liens */
+.admin-side-link {
+    color: #49382B !important;
+    background: transparent !important;
+}
+
+/* Overview et lien sélectionné */
+.admin-side-link.active,
+.admin-side-link:hover {
+    background: #CDB99B !important;
+    color: #251B14 !important;
+    border: 1px solid #BDA687 !important;
+}
+
+/* Texte API connected */
+.admin-side-bottom {
+    color: #80694F !important;
+}
+
+/* ======================================
+   PIZZA PETE'S — PREMIUM ORDER MANAGEMENT
+====================================== */
+
+.orders-panel {
+  padding: 26px !important;
+  background: linear-gradient(145deg, #211a15, #17130f) !important;
+  border: 1px solid rgba(220, 190, 150, .16) !important;
+}
+
+.orders-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.orders-heading h2 {
+  margin: 8px 0;
+  color: #f4e7d5;
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.orders-heading p {
+  color: #a99a88;
+  font-size: 12px;
+}
+
+.orders-refresh {
+  padding: 11px 17px;
+  border: 1px solid #a88b66;
+  border-radius: 8px;
+  background: #d9c5a5;
+  color: #33251a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.orders-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.orders-stat {
+  padding: 17px;
+  border: 1px solid rgba(220,190,150,.16);
+  border-radius: 10px;
+  background: #2a211a;
+}
+
+.orders-stat span,
+.orders-stat strong,
+.orders-stat small {
+  display: block;
+}
+
+.orders-stat span {
+  color: #c0ad96;
+  font-size: 11px;
+}
+
+.orders-stat strong {
+  margin: 12px 0 7px;
+  color: #f4dfbf;
+  font-family: Georgia, serif;
+  font-size: 29px;
+}
+
+.orders-stat small {
+  color: #968574;
+  font-size: 10px;
+}
+
+.orders-stat.pending {
+  border-top: 3px solid #e9b75e;
+}
+
+.orders-stat.preparing {
+  border-top: 3px solid #a88ae0;
+}
+
+.orders-stat.delivered {
+  border-top: 3px solid #77b98c;
+}
+
+.orders-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.orders-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+  padding: 0 13px;
+  border: 1px solid rgba(220,190,150,.2);
+  border-radius: 8px;
+  background: #17130f;
+}
+
+.orders-search-box span {
+  color: #d9c5a5;
+  font-size: 21px;
+}
+
+.orders-search-box input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f4e7d5;
+  font-size: 11px;
+}
+
+.orders-filter {
+  min-width: 160px;
+  padding: 12px;
+  border: 1px solid rgba(220,190,150,.2);
+  border-radius: 8px;
+  background: #17130f;
+  color: #e8d5bb;
+}
+
+.orders-result-count {
+  color: #a99a88;
+  font-size: 10px;
+}
+
+.orders-table-wrap {
+  border: 1px solid rgba(220,190,150,.13);
+  border-radius: 9px;
+}
+
+.orders-table {
+  min-width: 1050px;
+}
+
+.orders-table th {
+  padding: 15px 12px;
+  background: #292018;
+  color: #c4aa88;
+  font-size: 9px;
+}
+
+.orders-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid rgba(220,190,150,.08);
+  vertical-align: middle;
+}
+
+.orders-table tbody tr:hover {
+  background: rgba(220,190,150,.055);
+}
+
+.orders-id {
+  color: #e8c99d !important;
+}
+
+.orders-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 190px;
+  white-space: normal;
+}
+
+.orders-items span {
+  color: #c4b39f;
+  font-size: 10px;
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  margin-bottom: 7px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.order-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pending {
+  color: #e9b75e;
+  background: rgba(233,183,94,.12);
+}
+
+.status-confirmed {
+  color: #68b9df;
+  background: rgba(104,185,223,.12);
+}
+
+.status-preparing {
+  color: #b49ae8;
+  background: rgba(180,154,232,.12);
+}
+
+.status-ready {
+  color: #77c9a7;
+  background: rgba(119,201,167,.12);
+}
+
+.status-out-for-delivery {
+  color: #ed9b69;
+  background: rgba(237,155,105,.12);
+}
+
+.status-delivered {
+  color: #82c58e;
+  background: rgba(130,197,142,.12);
+}
+
+.status-cancelled {
+  color: #e78b82;
+  background: rgba(231,139,130,.12);
+}
+
+.orders-status-select {
+  display: block;
+  min-width: 125px;
+  font-size: 9px;
+}
+
+.orders-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.orders-accept,
+.orders-reject {
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.orders-accept {
+  border: 1px solid #658d6b;
+  background: #294432;
+  color: #bce1c0;
+}
+
+.orders-reject {
+  border: 1px solid #94574d;
+  background: #422722;
+  color: #f1b1a7;
+}
+
+.orders-accept:disabled,
+.orders-reject:disabled,
+.orders-refresh:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .orders-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .orders-panel {
+    padding: 15px !important;
+  }
+
+  .orders-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .orders-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .orders-search-box {
+    min-width: 0;
+  }
+}
+
+/* ==========================================
+   PIZZA PETE'S — NEON BLUE PREMIUM
+   DESIGN ONLY — NO FUNCTIONAL CHANGES
+========================================== */
+
+.admin-shell {
+  --neon-bg: #071426;
+  --neon-panel: #10213A;
+  --neon-card: #122944;
+  --neon-border: rgba(0, 207, 255, .18);
+  --neon-blue: #087BFF;
+  --neon-cyan: #00CFFF;
+  --neon-light: #63E6FF;
+  --neon-text: #F2F8FF;
+  --neon-muted: #91A9C4;
+
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(0, 123, 255, .14), transparent 35%),
+    var(--neon-bg) !important;
+  color: var(--neon-text) !important;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+/* MAIN CONTENT */
+
+.admin-shell .admin-main {
+  background: transparent !important;
+  color: var(--neon-text) !important;
+}
+
+/* SIDEBAR */
+
+.admin-shell .admin-sidebar {
+  background: linear-gradient(180deg, #102B4E, #091A30) !important;
+  border-right: 1px solid var(--neon-border) !important;
+  box-shadow: 5px 0 30px rgba(0, 123, 255, .08);
+}
+
+.admin-shell .admin-sidebar a,
+.admin-shell .admin-sidebar button {
+  color: #B8CCE3 !important;
+  border-radius: 10px;
+  transition: .25s ease;
+}
+
+.admin-shell .admin-sidebar a:hover,
+.admin-shell .admin-sidebar button:hover {
+  color: var(--neon-light) !important;
+  background: rgba(0, 207, 255, .10) !important;
+}
+
+.admin-shell .admin-sidebar .active {
+  color: white !important;
+  background: linear-gradient(90deg, #087BFF, #0753B7) !important;
+  box-shadow: 0 0 18px rgba(0, 123, 255, .30);
+}
+
+/* HEADINGS */
+
+.admin-shell h1,
+.admin-shell h2,
+.admin-shell h3,
+.admin-shell h4 {
+  color: #F4FAFF !important;
+  letter-spacing: -.4px;
+}
+
+.admin-shell p {
+  color: var(--neon-muted);
+}
+
+/* PANELS */
+
+.admin-shell .admin-panel,
+.admin-shell .orders-panel {
+  background: linear-gradient(145deg, #122944, #0D2038) !important;
+  border: 1px solid var(--neon-border) !important;
+  border-radius: 17px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+  transition: .25s ease;
+}
+
+.admin-shell .admin-panel:hover,
+.admin-shell .orders-panel:hover {
+  border-color: rgba(0, 207, 255, .38) !important;
+}
+
+/* KPI CARDS */
+
+.admin-shell .admin-kpi {
+  background: linear-gradient(145deg, #142F50, #0D2038) !important;
+  border: 1px solid rgba(0, 207, 255, .20) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 25px rgba(0, 123, 255, .08);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.admin-shell .admin-kpi:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(0, 207, 255, .16);
+}
+
+.admin-shell .admin-kpi strong,
+.admin-shell .admin-kpi h2,
+.admin-shell .admin-kpi h3 {
+  color: var(--neon-light) !important;
+}
+
+/* BUTTONS */
+
+.admin-shell button,
+.admin-shell .admin-btn {
+  transition: .25s ease;
+}
+
+.admin-shell .admin-btn-primary,
+.admin-shell button.primary {
+  background: linear-gradient(110deg, #087BFF, #00A9E8) !important;
+  color: white !important;
+  border: 1px solid rgba(99, 230, 255, .35) !important;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 123, 255, .20);
+}
+
+.admin-shell .admin-btn-primary:hover,
+.admin-shell button.primary:hover {
+  box-shadow: 0 0 24px rgba(0, 207, 255, .38);
+  transform: translateY(-2px);
+}
+
+/* TABLES */
+
+.admin-shell .admin-table,
+.admin-shell .orders-table {
+  color: var(--neon-text) !important;
+  background: transparent !important;
+}
+
+.admin-shell .admin-table th,
+.admin-shell .orders-table th {
+  background: #193657 !important;
+  color: var(--neon-light) !important;
+  border-bottom: 1px solid var(--neon-border) !important;
+}
+
+.admin-shell .admin-table td,
+.admin-shell .orders-table td {
+  color: #D5E5F5 !important;
+  border-bottom: 1px solid rgba(145, 169, 196, .12) !important;
+}
+
+.admin-shell .admin-table tr:hover,
+.admin-shell .orders-table tr:hover {
+  background: rgba(0, 207, 255, .055) !important;
+}
+
+/* INPUTS */
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  background: #0B1D33 !important;
+  color: white !important;
+  border: 1px solid rgba(0, 207, 255, .22) !important;
+  border-radius: 9px !important;
+}
+
+.admin-shell input:focus,
+.admin-shell select:focus,
+.admin-shell textarea:focus {
+  outline: none !important;
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 207, 255, .10) !important;
+}
+
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder {
+  color: #7189A4 !important;
+}
+
+/* LINKS AND ICONS */
+
+.admin-shell a {
+  transition: color .2s ease;
+}
+
+.admin-shell svg {
+  transition: .2s ease;
+}
+
+.admin-shell .admin-sidebar svg {
+  color: #8FB8E4;
+}
+
+/* SCROLLBAR */
+
+.admin-shell * {
+  scrollbar-color: #087BFF #0B1D33;
+  scrollbar-width: thin;
+}
+
+.admin-shell ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.admin-shell ::-webkit-scrollbar-track {
+  background: #0B1D33;
+}
+
+.admin-shell ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#087BFF, #00CFFF);
+  border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .admin-shell .admin-sidebar {
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .2);
+  }
+
+  .admin-shell .admin-panel,
+  .admin-shell .admin-kpi {
+    border-radius: 12px !important;
+  }
+}
+
+/* =========================================================
+   PIZZA PETE'S — ESPRESSO LUXURY NEON
+   FINAL DESIGN OVERRIDE
+   DESIGN ONLY — KEEP ALL FUNCTIONALITIES
+========================================================= */
+
+.admin-shell {
+  --lux-bg: #F4EBDD;
+  --lux-surface: #FFFCF6;
+  --lux-surface-2: #F8F1E6;
+  --lux-border: #E8DCCB;
+  --lux-text: #49382B;
+  --lux-muted: #897665;
+  --lux-dark: #241912;
+  --lux-dark-2: #34251B;
+  --lux-red: #D94126;
+  --lux-orange: #FF7139;
+  --lux-gold: #C69A52;
+  --lux-green: #477B5C;
+
+  min-height: 100vh;
+  color: var(--lux-text) !important;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(217,65,38,.09), transparent 30%),
+    linear-gradient(135deg, #F7F0E5, #EFE4D3) !important;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+/* MAIN LAYOUT */
+
+.admin-shell .admin-main {
+  min-width: 0;
+  padding: 34px clamp(18px, 3vw, 48px);
+}
+
+/* SIDEBAR */
+
+.admin-shell .admin-sidebar {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255,113,57,.13), transparent 35%),
+    linear-gradient(180deg, #302016, #1D140F) !important;
+  border-right: 1px solid rgba(255,255,255,.08) !important;
+  box-shadow: 12px 0 40px rgba(44,28,17,.12);
+}
+
+.admin-shell .admin-brand,
+.admin-shell .admin-brand span {
+  color: #FFF2DF !important;
+}
+
+.admin-shell .admin-brand {
+  font-size: 23px;
+  letter-spacing: 1.5px;
+}
+
+.admin-shell .admin-side-label,
+.admin-shell .admin-eyebrow {
+  color: #D6A76B !important;
+}
+
+.admin-shell .admin-side-link {
+  color: #D1BDA8 !important;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: all .3s ease;
+}
+
+.admin-shell .admin-side-link:hover {
+  color: #FFFFFF !important;
+  background: rgba(255,113,57,.12) !important;
+  border-color: rgba(255,113,57,.24);
+  transform: translateX(4px);
+}
+
+.admin-shell .admin-side-link.active {
+  color: #FFFFFF !important;
+  background: linear-gradient(100deg, #A83B25, #D94B2F) !important;
+  border-color: rgba(255,166,115,.35);
+  box-shadow: 0 0 18px rgba(217,65,38,.24);
+}
+
+.admin-shell .admin-side-link b {
+  background: #F06A3A !important;
+  color: white !important;
+  box-shadow: 0 0 12px rgba(240,106,58,.35);
+}
+
+.admin-shell .admin-side-bottom {
+  color: #BDA58E !important;
+}
+
+/* TOPBAR */
+
+.admin-shell .admin-topbar h1 {
+  color: #35251B !important;
+  font-family: Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.admin-shell .admin-topbar p {
+  color: #897665 !important;
+}
+
+.admin-shell .admin-signout,
+.admin-shell .admin-refresh {
+  background: #FFF9EF !important;
+  color: #65452F !important;
+  border: 1px solid #E3D1BA !important;
+  border-radius: 10px;
+  transition: all .3s ease;
+}
+
+.admin-shell .admin-signout:hover,
+.admin-shell .admin-refresh:hover {
+  background: #34251B !important;
+  color: #FFF2DF !important;
+  border-color: #D99A55 !important;
+  box-shadow: 0 0 16px rgba(217,154,85,.20);
+  transform: translateY(-2px);
+}
+
+/* KPI CARDS */
+
+.admin-shell .admin-kpi {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg, #FFFCF6, #F8F0E4) !important;
+  border: 1px solid #E9DCC9 !important;
+  border-radius: 17px !important;
+  box-shadow: 0 9px 25px rgba(67,45,27,.07);
+  transition: transform .35s ease, box-shadow .35s ease,
+              border-color .35s ease;
+  animation: luxuryAppear .65s ease both;
+}
+
+.admin-shell .admin-kpi::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  top: -85px;
+  right: -45px;
+  border-radius: 50%;
+  background: rgba(217,65,38,.09);
+  filter: blur(5px);
+}
+
+.admin-shell .admin-kpi::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(#FF7139, #C69A52);
+  box-shadow: 0 0 13px rgba(255,113,57,.35);
+}
+
+.admin-shell .admin-kpi:hover {
+  transform: translateY(-7px);
+  border-color: rgba(217,65,38,.45) !important;
+  box-shadow: 0 17px 35px rgba(67,45,27,.12),
+              0 0 20px rgba(255,113,57,.09);
+}
+
+.admin-shell .admin-kpi small {
+  color: #897665 !important;
+  font-weight: 700;
+}
+
+.admin-shell .admin-kpi strong {
+  color: #49382B !important;
+  font-family: Georgia, serif;
+  font-weight: 900;
+}
+
+.admin-shell .admin-kpi > span:not(.kpi-icon) {
+  color: #897665 !important;
+}
+
+.admin-shell .kpi-icon {
+  color: #D65A35 !important;
+  filter: drop-shadow(0 0 7px rgba(255,113,57,.25));
+}
+
+/* PANELS AND CHART CARDS */
+
+.admin-shell .admin-panel,
+.admin-shell .orders-panel {
+  background: linear-gradient(145deg, #FFFCF6, #F9F3E9) !important;
+  border: 1px solid #E7DCCB !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 30px rgba(67,45,27,.065);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.admin-shell .admin-panel:hover,
+.admin-shell .orders-panel:hover {
+  border-color: rgba(198,154,82,.55) !important;
+  box-shadow: 0 14px 35px rgba(67,45,27,.09);
+}
+
+.admin-shell .admin-panel-head h2,
+.admin-shell .admin-panel h2,
+.admin-shell .admin-panel h3 {
+  color: #49382B !important;
+  font-family: Georgia, serif;
+}
+
+.admin-shell .admin-panel p,
+.admin-shell .admin-panel small,
+.admin-shell .admin-panel label {
+  color: #897665 !important;
+}
+
+.admin-shell .admin-total-pill {
+  background: #F5E8D5 !important;
+  border: 1px solid #E7D1B0 !important;
+  color: #9C6337 !important;
+  border-radius: 8px;
+}
+
+/* CHARTS */
+
+.admin-shell .admin-chart {
+  min-height: 230px;
+}
+
+.admin-shell .admin-chart-col strong {
+  color: #49382B !important;
+}
+
+.admin-shell .admin-chart-col small {
+  color: #897665 !important;
+}
+
+.admin-shell .admin-bar-track {
+  background: #EDE3D5 !important;
+  border-radius: 8px;
+}
+
+.admin-shell .admin-bar-track i {
+  background: linear-gradient(180deg, #FF9A62, #D94126) !important;
+  box-shadow: 0 0 17px rgba(217,65,38,.22);
+  border-radius: 8px;
+  animation: neonBarGrow 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.admin-shell .power-bar-bg {
+  background: #EDE3D5 !important;
+}
+
+.admin-shell .power-bar-bg i {
+  background: linear-gradient(180deg, #FF9A62, #D94126) !important;
+  box-shadow: 0 0 15px rgba(217,65,38,.2);
+}
+
+.admin-shell .power-bar-col strong,
+.admin-shell .power-bar-col small,
+.admin-shell .line-labels span {
+  color: #897665 !important;
+}
+
+.admin-shell .power-line-wrap {
+  color: #D94126;
+}
+
+/* DONUT CHART */
+
+.admin-shell .donut-chart {
+  box-shadow: 0 0 25px rgba(217,65,38,.08);
+}
+
+.admin-shell .donut-hole {
+  background: #FFFCF6 !important;
+  border: 1px solid #E8DCCB;
+}
+
+.admin-shell .donut-hole strong {
+  color: #49382B !important;
+}
+
+.admin-shell .donut-hole span {
+  color: #897665 !important;
+}
+
+.admin-shell .legend-item {
+  color: #49382B !important;
+}
+
+.admin-shell .legend-name {
+  color: #897665 !important;
+}
+
+.admin-shell .legend-item strong {
+  color: #49382B !important;
+}
+
+.admin-shell .legend-item small {
+  color: #A18C77 !important;
+}
+
+/* STATUS AND RANKING */
+
+.admin-shell .admin-status-row {
+  background: linear-gradient(110deg, #F8F0E5, #FFFDF8) !important;
+  border: 1px solid #E9DCCB !important;
+  border-radius: 12px;
+  color: #49382B !important;
+  transition: all .25s ease;
+}
+
+.admin-shell .admin-status-row:hover {
+  transform: translateX(4px);
+  border-color: #D99A55 !important;
+  box-shadow: 0 0 15px rgba(217,154,85,.12);
+}
+
+.admin-shell .admin-status-row b {
+  color: #49382B !important;
+}
+
+.admin-shell .admin-rank {
+  background: linear-gradient(135deg, #FF9A62, #D94126) !important;
+  color: white !important;
+  box-shadow: 0 0 12px rgba(217,65,38,.18);
+}
+
+/* TABLES */
+
+.admin-shell .admin-table,
+.admin-shell .orders-table {
+  background: transparent !important;
+  color: #49382B !important;
+}
+
+.admin-shell .admin-table th,
+.admin-shell .orders-table th {
+  background: #F2E7D8 !important;
+  color: #9B6946 !important;
+  border-bottom: 1px solid #E4D4C0 !important;
+}
+
+.admin-shell .admin-table td,
+.admin-shell .orders-table td {
+  color: #66513E !important;
+  border-bottom: 1px solid #EEE4D8 !important;
+}
+
+.admin-shell .admin-table td b {
+  color: #49382B !important;
+}
+
+.admin-shell .admin-table td small {
+  color: #998674 !important;
+}
+
+.admin-shell .admin-table tbody tr,
+.admin-shell .orders-table tbody tr {
+  transition: background .2s ease;
+}
+
+.admin-shell .admin-table tbody tr:hover,
+.admin-shell .orders-table tbody tr:hover {
+  background: rgba(217,65,38,.045) !important;
+}
+
+.admin-shell .admin-money {
+  color: #B75A32 !important;
+}
+
+/* INPUTS AND SELECTS */
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea,
+.admin-shell .admin-select,
+.admin-shell .orders-filter,
+.admin-shell .admin-search {
+  background: #FFFCF6 !important;
+  color: #49382B !important;
+  border: 1px solid #E3D4C0 !important;
+  border-radius: 9px !important;
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.admin-shell input:focus,
+.admin-shell select:focus,
+.admin-shell textarea:focus {
+  outline: none !important;
+  border-color: #E46B3E !important;
+  box-shadow: 0 0 0 3px rgba(255,113,57,.12) !important;
+}
+
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder {
+  color: #AA9783 !important;
+}
+
+/* MANAGEMENT BUTTONS */
+
+.admin-shell .admin-inline,
+.admin-shell .admin-alert button,
+.admin-shell .admin-quick-actions button {
+  background: #F7EADB !important;
+  color: #8F4D30 !important;
+  border: 1px solid #E8CCAD !important;
+  border-radius: 8px;
+  transition: all .25s ease;
+}
+
+.admin-shell .admin-inline:hover,
+.admin-shell .admin-alert button:hover,
+.admin-shell .admin-quick-actions button:hover {
+  background: #D94126 !important;
+  color: white !important;
+  box-shadow: 0 0 15px rgba(217,65,38,.2);
+  transform: translateY(-2px);
+}
+
+/* ALERTS */
+
+.admin-shell .admin-alert {
+  background: #FFF9F0 !important;
+  border: 1px solid #E9DCCB !important;
+  border-radius: 12px;
+  color: #49382B !important;
+}
+
+.admin-shell .admin-alert b {
+  color: #49382B !important;
+}
+
+.admin-shell .admin-alert span {
+  color: #897665 !important;
+}
+
+/* ORDERS SECTION */
+
+.admin-shell #orders {
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(217,65,38,.08), transparent 30%),
+    #FFFCF6 !important;
+  border: 1px solid #E8DCCB !important;
+  border-radius: 20px !important;
+}
+
+.admin-shell .orders-heading h2 {
+  color: #49382B !important;
+}
+
+.admin-shell .orders-heading p {
+  color: #897665 !important;
+}
+
+.admin-shell .orders-stat {
+  background: #F8F0E5 !important;
+  border: 1px solid #E8DCCB !important;
+  border-radius: 12px;
+}
+
+.admin-shell .orders-stat span,
+.admin-shell .orders-stat small {
+  color: #897665 !important;
+}
+
+.admin-shell .orders-stat strong {
+  color: #49382B !important;
+}
+
+.admin-shell .orders-search-box,
+.admin-shell .orders-table-wrap {
+  background: #FFFCF6 !important;
+  border: 1px solid #E8DCCB !important;
+  border-radius: 10px;
+}
+
+.admin-shell .orders-search-box input {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.admin-shell .orders-search-box span {
+  color: #D94126 !important;
+}
+
+.admin-shell .orders-result-count {
+  color: #897665 !important;
+}
+
+.admin-shell .orders-refresh {
+  background: linear-gradient(110deg, #D94126, #F07843) !important;
+  border: 1px solid #E66B3D !important;
+  color: white !important;
+  box-shadow: 0 0 14px rgba(217,65,38,.16);
+  transition: all .3s ease;
+}
+
+.admin-shell .orders-refresh:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px rgba(217,65,38,.30);
+}
+
+/* STATUS BADGES */
+
+.admin-shell .status-pending {
+  color: #A66B18;
+  background: rgba(233,183,94,.17);
+}
+
+.admin-shell .status-confirmed {
+  color: #397BA5;
+  background: rgba(104,185,223,.16);
+}
+
+.admin-shell .status-preparing {
+  color: #8457A9;
+  background: rgba(180,154,232,.17);
+}
+
+.admin-shell .status-ready,
+.admin-shell .status-delivered {
+  color: #397C53;
+  background: rgba(119,201,167,.17);
+}
+
+.admin-shell .status-cancelled {
+  color: #B33D35;
+  background: rgba(231,139,130,.16);
+}
+
+/* MODAL */
+
+.admin-shell .admin-modal {
+  background: #FFFCF6 !important;
+  color: #49382B !important;
+  border: 1px solid #E5D4BE !important;
+  box-shadow: 0 25px 90px rgba(34,22,14,.30);
+}
+
+.admin-shell .history-order {
+  border-color: #E8DCCB;
+  color: #49382B;
+}
+
+.admin-shell .history-order small {
+  color: #897665 !important;
+}
+
+/* HEATMAP */
+
+.admin-shell .admin-heatmap {
+  background: #F8F0E5 !important;
+  border: 1px solid #E8DCCB !important;
+  border-radius: 12px;
+}
+
+.admin-shell .heat-row b,
+.admin-shell .heat-head small,
+.admin-shell .heat-legend {
+  color: #897665 !important;
+}
+
+.admin-shell .heat-row i {
+  border-radius: 4px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.admin-shell .heat-row i:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 12px rgba(217,65,38,.25);
+}
+
+/* ERROR / LOADING / EMPTY */
+
+.admin-shell .admin-empty,
+.admin-shell .admin-loading {
+  color: #897665 !important;
+}
+
+.admin-shell .admin-error {
+  background: #FFF0EA !important;
+  color: #A33E2C !important;
+  border-color: #E9B6A4 !important;
+}
+
+.admin-shell .admin-footer {
+  color: #9A8774 !important;
+}
+
+/* ANIMATIONS */
+
+@keyframes luxuryAppear {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neonBarGrow {
+  from {
+    transform: scaleY(.05);
+    opacity: .2;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* BUTTON GLOBAL TRANSITIONS */
+
+.admin-shell button {
+  transition: all .25s ease;
+}
+
+.admin-shell button:active {
+  transform: scale(.97);
+}
+
+/* SCROLLBAR */
+
+.admin-shell * {
+  scrollbar-color: #C36B43 #F0E5D7;
+  scrollbar-width: thin;
+}
+
+.admin-shell ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.admin-shell ::-webkit-scrollbar-track {
+  background: #F0E5D7;
+}
+
+.admin-shell ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#D94126, #C69A52);
+  border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+  .admin-shell .admin-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 680px) {
+  .admin-shell .admin-sidebar {
+    background: #241912 !important;
+  }
+
+  .admin-shell .admin-main {
+    padding: 20px 13px;
+  }
+
+  .admin-shell .admin-kpi {
+    border-radius: 13px !important;
+  }
+
+  .admin-shell .admin-panel {
+    padding: 15px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .admin-shell *,
+  .admin-shell *::before,
+  .admin-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* ===== FIX: TEXT READABILITY ===== */
+
+/* Texte général */
+.admin-shell {
+    color: #35251B;
+}
+
+/* Titres */
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+.admin-panel h2,
+.admin-panel h3 {
+    color: #2B1B13 !important;
+    font-weight: 700;
+}
+
+/* Textes secondaires */
+.admin-main p,
+.admin-panel p,
+.admin-kpi span,
+.admin-kpi small,
+.admin-table td {
+    color: #594638 !important;
+}
+
+/* En-têtes des tableaux */
+.admin-table th,
+.orders-table th {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+/* Valeurs importantes */
+.admin-kpi strong,
+.admin-kpi h2,
+.admin-kpi h3 {
+    color: #B84A2B !important;
+    font-weight: 800;
+}
+
+/* Champs de saisie */
+.admin-main input,
+.admin-main select,
+.admin-main textarea {
+    color: #35251B !important;
+    background: #FFFFFF !important;
+}
+
+.admin-main input::placeholder,
+.admin-main textarea::placeholder {
+    color: #8A796B !important;
+    opacity: 1;
+}
+
+/* Liens de navigation */
+.admin-side-link {
+    color: #F4EBDD !important;
+}
+
+/* Textes des commandes */
+.orders-table td,
+.order-status,
+.history-order {
+    color: #49382B !important;
+}
+/* ===== FIX: TEXT READABILITY ===== */
+
+/* Texte général */
+.admin-shell {
+    color: #35251B;
+}
+
+/* Titres */
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+.admin-panel h2,
+.admin-panel h3 {
+    color: #2B1B13 !important;
+    font-weight: 700;
+}
+
+/* Textes secondaires */
+.admin-main p,
+.admin-panel p,
+.admin-kpi span,
+.admin-kpi small,
+.admin-table td {
+    color: #594638 !important;
+}
+
+/* En-têtes des tableaux */
+.admin-table th,
+.orders-table th {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+/* Valeurs importantes */
+.admin-kpi strong,
+.admin-kpi h2,
+.admin-kpi h3 {
+    color: #B84A2B !important;
+    font-weight: 800;
+}
+
+/* Champs de saisie */
+.admin-main input,
+.admin-main select,
+.admin-main textarea {
+    color: #35251B !important;
+    background: #FFFFFF !important;
+}
+
+.admin-main input::placeholder,
+.admin-main textarea::placeholder {
+    color: #8A796B !important;
+    opacity: 1;
+}
+
+/* Liens de navigation */
+.admin-side-link {
+    color: #F4EBDD !important;
+}
+
+/* Textes des commandes */
+.orders-table td,
+.order-status,
+.history-order {
+    color: #49382B !important;
+}
+/* ===== CONTRASTE ET LISIBILITÉ ===== */
+
+/* Textes généraux du dashboard */
+.admin-main,
+.admin-main span,
+.admin-main label,
+.admin-main p {
+    color: #493426 !important;
+}
+
+/* Titres */
+.admin-main h1,
+.admin-main h2,
+.admin-main h3 {
+    color: #2B1B13 !important;
+}
+
+/* Petits badges et indicateurs */
+.admin-main button,
+.admin-panel-tools,
+.admin-alert,
+.admin-result-count {
+    color: #493426 !important;
+}
+
+/* Boutons sur fond clair */
+.admin-main button:not(.admin-accept):not(.admin-reject) {
+    font-weight: 600;
+}
+
+/* Textes des graphiques */
+.admin-main svg text,
+.admin-main .heat-row,
+.admin-main .line-labels {
+    fill: #594638 !important;
+    color: #594638 !important;
+}
+
+/* Texte des tableaux */
+.admin-main table th {
+    color: #FFFFFF !important;
+}
+
+.admin-main table td {
+    color: #493426 !important;
+}
+
+/* Badge alertes */
+.admin-panel-tools,
+.admin-alert-grid + span {
+    color: #493426 !important;
+    font-weight: 700 !important;
+}
+/* ===== PIZZA PETE - TEXTES PLUS FONCÉS ET LISIBLES ===== */
+
+/* Tous les textes de la partie principale */
+.admin-main,
+.admin-main * {
+    color: #35251F !important;
+}
+
+/* Titres très foncés */
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+.admin-main h4,
+.admin-main strong,
+.admin-main b {
+    color: #24150F !important;
+    font-weight: 800 !important;
+}
+
+/* Paragraphes et informations secondaires */
+.admin-main p,
+.admin-main span,
+.admin-main small,
+.admin-main label,
+.admin-main td,
+.admin-main li {
+    color: #49372C !important;
+}
+
+/* En-têtes des tableaux */
+.admin-main th {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+/* Champs de saisie */
+.admin-main input,
+.admin-main select,
+.admin-main textarea {
+    color: #2B1B13 !important;
+}
+
+.admin-main input::placeholder,
+.admin-main textarea::placeholder {
+    color: #756254 !important;
+    opacity: 1 !important;
+}
+
+/* Textes des graphiques */
+.admin-main svg text {
+    fill: #49372C !important;
+}
+
+/* Textes des alertes et badges */
+.admin-main .admin-alert,
+.admin-main .admin-alert *,
+.admin-main .admin-panel-tools {
+    color: #49372C !important;
+}
+/* ===== MAXIMUM TEXT CONTRAST ===== */
+
+.admin-main,
+.admin-main * {
+    color: #21150F !important;
+    text-shadow: none !important;
+}
+
+/* Titres */
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+.admin-main h4 {
+    color: #1A100B !important;
+    font-weight: 900 !important;
+}
+
+/* Informations et descriptions */
+.admin-main p,
+.admin-main span,
+.admin-main small,
+.admin-main label,
+.admin-main td,
+.admin-main li,
+.admin-main div {
+    color: #38271D !important;
+}
+
+/* Chiffres des statistiques */
+.admin-main strong,
+.admin-main .admin-kpi strong {
+    color: #A83D20 !important;
+    font-weight: 900 !important;
+}
+
+/* Tableaux */
+.admin-main th {
+    color: #FFFFFF !important;
+}
+
+/* Graphiques */
+.admin-main svg text {
+    fill: #38271D !important;
+}
+
+/* Champs de saisie */
+.admin-main input,
+.admin-main select,
+.admin-main textarea {
+    color: #21150F !important;
+    background-color: #FFFFFF !important;
+}
+
+.admin-main input::placeholder,
+.admin-main textarea::placeholder {
+    color: #6B5546 !important;
+    opacity: 1 !important;
+}
+/* ===== FIX FINAL : TEXTES INVISIBLES ===== */
+
+/* Dashboard : forcer les textes foncés */
+.admin-shell main *,
+.admin-main *,
+#orders * {
+    text-shadow: none !important;
+}
+
+/* Noms des produits et textes des classements */
+.admin-main .admin-panel span,
+.admin-main .admin-panel div,
+.admin-main .admin-panel p,
+.admin-main .admin-panel strong,
+.admin-main .admin-panel small {
+    color: #352016 !important;
+    -webkit-text-fill-color: #352016 !important;
+    opacity: 1 !important;
+}
+
+/* Commandes : informations et détails */
+#orders td,
+#orders td *,
+#orders .orders-items,
+#orders .orders-items *,
+#orders .orders-id,
+#orders .history-order,
+#orders .history-order * {
+    color: #352016 !important;
+    -webkit-text-fill-color: #352016 !important;
+    opacity: 1 !important;
+}
+
+/* Titres et noms importants */
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+.admin-main h4,
+#orders strong {
+    color: #21130D !important;
+    -webkit-text-fill-color: #21130D !important;
+}
+
+/* Garder les textes blancs uniquement dans les boutons foncés */
+.admin-sidebar *,
+.admin-main button {
+    text-shadow: none !important;
+}
+/* ===== PINK LUXURY ACCENTS ===== */
+
+/* Boutons principaux */
+.admin-main button:hover,
+.admin-side-link:hover {
+    border-color: #D96C89 !important;
+    box-shadow: 0 5px 18px rgba(217, 108, 137, 0.22) !important;
+}
+
+/* Navigation active */
+.admin-side-link.active,
+.admin-side-link[aria-current="page"] {
+    background: linear-gradient(135deg, #D96C89, #A94360) !important;
+    border-color: #E9A6B5 !important;
+}
+
+/* Badges et indicateurs */
+.admin-kpi strong,
+.orders-stat strong {
+    color: #A94360 !important;
+}
+
+/* Bordures des cartes */
+.admin-panel,
+.chart-panel,
+.orders-panel {
+    border-color: rgba(217, 108, 137, 0.30) !important;
+}
+
+/* Classement des produits */
+.admin-main .admin-panel-tools,
+.admin-main .admin-alert {
+    background: #F7DDE3 !important;
+    border-color: #E9A6B5 !important;
+}
+
+/* Survol des lignes */
+.orders-table tbody tr:hover,
+.admin-table tbody tr:hover {
+    background: #FCEEF1 !important;
+}
+
+/* Boutons et éléments de statut */
+.orders-accept {
+    background: #D96C89 !important;
+}
+
+/* Petits détails décoratifs */
+.admin-main input:focus,
+.admin-main select:focus,
+.admin-main textarea:focus {
+    border-color: #D96C89 !important;
+    box-shadow: 0 0 0 3px rgba(217, 108, 137, 0.16) !important;
+}
+
+/* Sélection */
+.admin-main ::selection {
+    background: #E9A6B5;
+    color: #21150F;
+}
+/* =========================================
+   PIZZA PETE - MENU MANAGEMENT WOW DESIGN
+   LUXURY PINK EDITION
+========================================= */
+
+#menu {
+    background: linear-gradient(145deg, #FFFCFA, #FFF4F5) !important;
+    border: 1px solid #F0D3DC !important;
+    border-radius: 25px !important;
+    padding: 30px !important;
+    box-shadow: 0 18px 45px rgba(105, 49, 65, 0.09) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Décoration supérieure */
+#menu::before {
+    content: "";
+    display: block;
+    height: 5px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #A94360, #E9A6B5, #F7DDE3, #D96C89);
+}
+
+/* Titre */
+#menu h2 {
+    color: #40212B !important;
+    font-size: 27px !important;
+    font-weight: 850 !important;
+    letter-spacing: -0.7px;
+    margin-bottom: 24px !important;
+}
+
+/* Formulaire produit */
+#menu .admin-product-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px !important;
+    padding: 20px !important;
+    background: linear-gradient(135deg, #FCEBF0, #FFF8F6) !important;
+    border: 1px solid #F0D0DA !important;
+    border-radius: 18px !important;
+    margin-bottom: 25px !important;
+}
+
+/* Champs */
+#menu input,
+#menu select,
+#menu textarea {
+    background: #FFFFFF !important;
+    color: #38232A !important;
+    border: 1px solid #E8CAD3 !important;
+    border-radius: 12px !important;
+    padding: 13px 15px !important;
+    transition: 0.25s ease !important;
+}
+
+#menu input:focus,
+#menu select:focus,
+#menu textarea:focus {
+    border-color: #D96C89 !important;
+    box-shadow: 0 0 0 4px rgba(217,108,137,.13) !important;
+    outline: none !important;
+}
+
+/* Boutons */
+#menu button {
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    transition: all .25s ease !important;
+}
+
+#menu button:hover {
+    transform: translateY(-2px);
+}
+
+/* Ajouter produit */
+#menu button[type="submit"] {
+    background: linear-gradient(135deg, #D96C89, #A94360) !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 7px 18px rgba(169,67,96,.22);
+}
+
+#menu button[type="submit"]:hover {
+    box-shadow: 0 10px 25px rgba(169,67,96,.35);
+}
+
+/* Tableau */
+#menu .admin-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important;
+}
+
+/* En-tête */
+#menu .admin-table thead th {
+    background: #F3DDE4 !important;
+    color: #71394B !important;
+    padding: 17px 14px !important;
+    font-size: 11px !important;
+    font-weight: 850 !important;
+    letter-spacing: 1.2px;
+    border: none !important;
+}
+
+/* Lignes */
+#menu .admin-table tbody tr {
+    background: #FFFFFF !important;
+    transition: all .25s ease !important;
+    box-shadow: 0 3px 12px rgba(75, 38, 48, .035);
+}
+
+#menu .admin-table tbody tr:hover {
+    background: #FFF0F3 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(169,67,96,.10);
+}
+
+/* Cellules */
+#menu .admin-table td {
+    color: #49313A !important;
+    padding: 17px 14px !important;
+    border-bottom: 1px solid #F3E5E8 !important;
+    font-size: 13px !important;
+}
+
+/* Nom produit */
+#menu .admin-table td strong {
+    color: #542638 !important;
+    font-size: 14px !important;
+}
+
+/* Boutons Edit et Disable */
+#menu .admin-table button {
+    background: #F9E8ED !important;
+    color: #873D56 !important;
+    border: 1px solid #EBCBD5 !important;
+    padding: 9px 14px !important;
+}
+
+#menu .admin-table button:hover {
+    background: #D96C89 !important;
+    color: white !important;
+    border-color: #D96C89 !important;
+}
+
+/* Animation */
+@keyframes menuLuxuryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#menu {
+    animation: menuLuxuryAppear .55s ease both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #menu {
+        padding: 18px !important;
+    }
+
+    #menu .admin-product-form {
+        flex-direction: column;
+    }
+
+    #menu .admin-table {
+        min-width: 650px;
+    }
+}

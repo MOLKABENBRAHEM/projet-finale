@@ -1,0 +1,25 @@
+.language-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #e8ddd0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.language-switcher select {
+    border: 1px solid rgba(233,189,112,.38);
+    border-radius: 5px;
+    padding: 7px 9px;
+    background: rgba(18,14,11,.88);
+    color: #f8eee0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.language-switcher option { color: #f8eee0; background: #17110e; }
+.language-icon { color: #e9bd70; }
+
+@media (max-width: 600px) {
+    .language-switcher .language-label { display: none; }
+}

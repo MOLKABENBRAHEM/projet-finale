@@ -1,0 +1,1308 @@
+
+/* =========================================
+   PIZZA PETE'S - LIGHT PREMIUM DASHBOARD
+   White / Cream / Red
+========================================= */
+
+:root {
+    --dash-bg: #f5f4f1;
+    --dash-white: #ffffff;
+    --dash-red: #b52e27;
+    --dash-red-dark: #8f211d;
+    --dash-text: #242321;
+    --dash-muted: #898783;
+    --dash-border: #eae8e3;
+    --dash-cream: #fbf8f1;
+}
+
+.dashboard-page {
+    min-height: 100vh;
+    padding: 0 4%;
+    color: var(--dash-text);
+    background: var(--dash-bg);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard-page a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    border-bottom: 1px solid var(--dash-border);
+    background: var(--dash-bg);
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--dash-text);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.dashboard-brand b {
+    color: var(--dash-red);
+}
+
+.dashboard-brand small {
+    display: block;
+    margin-top: 3px;
+    color: var(--dash-muted);
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.dashboard-brand-pizza {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--dash-red);
+    border-radius: 50%;
+    color: var(--dash-red);
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.dashboard-nav a {
+    color: #55534f;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a.active {
+    color: var(--dash-red);
+}
+
+.dashboard-header-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.dashboard-language {
+    font-size: 11px;
+}
+
+.dashboard-language select {
+    max-width: 75px;
+    padding: 6px;
+    border: 1px solid var(--dash-border);
+    border-radius: 7px;
+    color: var(--dash-text);
+    background: white;
+}
+
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-user-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    background: var(--dash-red);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.dashboard-user-name {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dashboard-user-name strong {
+    max-width: 110px;
+    overflow: hidden;
+    color: var(--dash-text);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dashboard-user-name small {
+    color: var(--dash-muted);
+    font-size: 9px;
+}
+
+.dashboard-logout {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--dash-border);
+    border-radius: 50%;
+    color: var(--dash-red);
+    background: white;
+    cursor: pointer;
+}
+
+/* MAIN GRID */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.95fr) minmax(300px, 1.15fr) minmax(250px, 0.95fr);
+    align-items: start;
+    gap: 15px;
+    max-width: 1500px;
+    margin: 24px auto;
+}
+
+.dashboard-column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* COMMON CARDS */
+
+.dashboard-card {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--dash-border);
+    border-radius: 11px;
+    background: var(--dash-white);
+    box-shadow: 0 3px 12px rgba(40, 35, 25, 0.025);
+}
+
+.dashboard-card-label {
+    color: var(--dash-muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.dashboard-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card-heading h2 {
+    margin: 6px 0 0;
+    color: var(--dash-text);
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+.dashboard-card-heading > a {
+    color: var(--dash-red);
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-heading-icon {
+    color: var(--dash-red);
+    font-size: 22px;
+}
+
+/* WELCOME */
+
+.dashboard-welcome {
+    min-height: 178px;
+    padding: 23px 19px;
+    border: 1px solid #eee6df;
+    border-radius: 11px;
+    background:
+        radial-gradient(circle at 100% 100%, rgba(181, 46, 39, 0.06), transparent 45%),
+        #fff;
+}
+
+.dashboard-kicker {
+    color: var(--dash-red);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dashboard-welcome h1 {
+    margin: 13px 0 4px;
+    color: #242321;
+    font-size: clamp(23px, 2.4vw, 32px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.dashboard-welcome h2 {
+    margin: 5px 0 10px;
+    color: var(--dash-red);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.dashboard-welcome p {
+    max-width: 300px;
+    margin: 0;
+    color: #77736d;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.dashboard-welcome-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--dash-red);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.dashboard-welcome-link span {
+    margin-left: 5px;
+}
+
+/* ROYAL CLUB */
+
+.dashboard-royal-card {
+    position: relative;
+    min-height: 185px;
+    padding: 18px;
+    overflow: hidden;
+    border-radius: 11px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.15), transparent 25%),
+        linear-gradient(135deg, #c34c3b, #8e211d);
+    box-shadow: 0 5px 15px rgba(142, 33, 29, 0.12);
+}
+
+.dashboard-royal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.dashboard-royal-brand {
+    color: #ffe0b5;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.dashboard-royal-top h2 {
+    margin: 3px 0;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.dashboard-royal-crown {
+    color: #ffdf9e;
+    font-size: 30px;
+}
+
+.dashboard-royal-member {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0;
+    color: #f7d8c9;
+    font-size: 8px;
+    letter-spacing: 0.6px;
+}
+
+.dashboard-royal-points {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.dashboard-royal-points strong {
+    color: #ffe0a2;
+    font-family: Georgia, serif;
+    font-size: 34px;
+}
+
+.dashboard-royal-points span {
+    color: #ffe0a2;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.dashboard-royal-description {
+    margin: 0;
+    color: #f6d8c8;
+    font-size: 9px;
+}
+
+.dashboard-royal-card > a {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: 13px;
+    color: #ffe0a2;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.dashboard-royal-decoration {
+    position: absolute;
+    right: 8px;
+    bottom: -30px;
+    color: rgba(255, 255, 255, 0.07);
+    font-size: 130px;
+}
+
+/* LAST ORDER */
+
+.dashboard-last-order {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    align-items: center;
+    gap: 13px;
+}
+
+.dashboard-last-order-visual {
+    min-height: 90px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f7eee4;
+}
+
+.dashboard-last-order-visual span {
+    font-size: 48px;
+}
+
+.dashboard-last-order-info h3 {
+    margin: 7px 0 5px;
+    color: var(--dash-text);
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.dashboard-last-order-info p {
+    margin: 0 0 7px;
+    color: var(--dash-muted);
+    font-size: 9px;
+}
+
+.dashboard-last-order-info > strong {
+    color: var(--dash-red);
+    font-size: 12px;
+}
+
+.dashboard-last-order-info > a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--dash-red);
+    font-size: 10px;
+}
+
+/* PROGRESSION */
+
+.dashboard-progress-card {
+    min-height: 178px;
+}
+
+.dashboard-progress-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-progress-circle {
+    width: 115px;
+    height: 115px;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--dash-red) 0%,
+        var(--dash-red) var(--progress, 0%),
+        #eeeae5 var(--progress, 0%),
+        #eeeae5 100%
+    );
+    position: relative;
+}
+
+.dashboard-progress-circle::before {
+    content: "";
+    position: absolute;
+    width: 91px;
+    height: 91px;
+    border-radius: 50%;
+    background: white;
+}
+
+.dashboard-progress-circle > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dashboard-progress-circle strong {
+    color: var(--dash-red);
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+.dashboard-progress-circle small {
+    color: var(--dash-muted);
+    font-size: 8px;
+}
+
+.dashboard-progress-text {
+    min-width: 0;
+}
+
+.dashboard-progress-text > strong {
+    color: var(--dash-red);
+    font-size: 19px;
+}
+
+.dashboard-progress-text p {
+    margin: 8px 0;
+    color: var(--dash-muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.dashboard-progress-text p b {
+    color: var(--dash-text);
+}
+
+.dashboard-progress-text > small {
+    display: block;
+    color: var(--dash-muted);
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+.dashboard-progress-text > a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--dash-red);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* TRACKING */
+
+.dashboard-tracking-card {
+    min-height: 130px;
+}
+
+.dashboard-tracking-content {
+    padding: 12px;
+    border-radius: 8px;
+    background: #faf8f4;
+}
+
+.dashboard-tracking-order {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dashboard-tracking-order strong {
+    color: var(--dash-text);
+    font-size: 10px;
+}
+
+.dashboard-tracking-order span {
+    color: var(--dash-red);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.dashboard-tracking-content > p {
+    margin: 8px 0;
+    color: var(--dash-muted);
+    font-size: 9px;
+}
+
+.dashboard-tracking-content > a {
+    color: var(--dash-red);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.dashboard-no-order {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dash-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.dashboard-no-order span {
+    font-size: 28px;
+}
+
+/* REWARDS */
+
+.dashboard-rewards-card {
+    min-height: 165px;
+}
+
+.dashboard-rewards-list {
+    display: grid;
+    gap: 0;
+}
+
+.dashboard-reward-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0eee9;
+}
+
+.dashboard-reward-row > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dashboard-reward-row strong {
+    color: #393631;
+    font-size: 10px;
+}
+
+.dashboard-reward-row small {
+    color: var(--dash-muted);
+    font-size: 8px;
+    line-height: 1.4;
+}
+
+.dashboard-reward-row > div > span {
+    color: var(--dash-red);
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.dashboard-reward-available,
+.dashboard-reward-unavailable {
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dashboard-reward-available {
+    color: #26734b;
+    background: #e6f4eb;
+}
+
+.dashboard-reward-unavailable {
+    color: #8a7770;
+    background: #f0eeeb;
+}
+
+.dashboard-rewards-empty {
+    padding: 17px 5px;
+    color: var(--dash-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* PIZZA CRAFT */
+
+.dashboard-craft-card {
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid var(--dash-border);
+    border-radius: 11px;
+    background: white;
+}
+
+.dashboard-craft-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dashboard-craft-heading > span:last-child {
+    color: var(--dash-red);
+    font-size: 20px;
+}
+
+.dashboard-craft-card h2 {
+    margin: 10px 0 5px;
+    color: var(--dash-text);
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+.dashboard-craft-card > p {
+    margin: 0;
+    color: var(--dash-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.dashboard-pizza-visual {
+    min-height: 165px;
+    display: grid;
+    place-items: center;
+    margin: 12px 0;
+    border-radius: 9px;
+    background:
+        radial-gradient(circle, #fff7e9, #f8eee0 65%, #f3e9dc);
+}
+
+.dashboard-pizza {
+    width: 135px;
+    height: 135px;
+    display: grid;
+    place-items: center;
+    border: 8px solid #d4a45d;
+    border-radius: 50%;
+    background: #f6d18c;
+    box-shadow:
+        0 5px 0 #a66e36,
+        0 10px 18px rgba(90, 53, 20, 0.17);
+    transform: rotate(-12deg);
+}
+
+.dashboard-pizza span {
+    font-size: 92px;
+    line-height: 1;
+}
+
+.dashboard-craft-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    color: white;
+    background: var(--dash-red);
+    font-size: 10px;
+    font-weight: 800;
+    transition: background 0.2s ease;
+}
+
+.dashboard-craft-button:hover {
+    background: var(--dash-red-dark);
+}
+
+/* HISTORY */
+
+.dashboard-history-card {
+    padding: 17px;
+}
+
+.dashboard-history-list {
+    display: grid;
+}
+
+.dashboard-history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0eee9;
+}
+
+.dashboard-history-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dashboard-history-row > div strong {
+    color: var(--dash-text);
+    font-size: 10px;
+}
+
+.dashboard-history-row small {
+    color: var(--dash-muted);
+    font-size: 8px;
+}
+
+.dashboard-history-row > strong {
+    color: var(--dash-red);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.dashboard-history-empty {
+    color: var(--dash-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ACCOUNT LINK */
+
+.dashboard-account-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--dash-border);
+    border-radius: 10px;
+    color: var(--dash-text);
+    background: white;
+}
+
+.dashboard-account-link > span:first-child {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--dash-red);
+    background: #f8e9e6;
+    font-size: 18px;
+}
+
+.dashboard-account-link > span:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dashboard-account-link strong {
+    font-size: 10px;
+}
+
+.dashboard-account-link small {
+    color: var(--dash-muted);
+    font-size: 8px;
+}
+
+.dashboard-account-link > b {
+    color: var(--dash-red);
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    max-width: 1500px;
+    min-height: 65px;
+    margin: 20px auto 0;
+    border-top: 1px solid var(--dash-border);
+    color: var(--dash-muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.dashboard-footer > span:first-child {
+    color: var(--dash-red);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.dashboard-footer a {
+    color: var(--dash-red);
+}
+
+/* LOADING / ERROR */
+
+.dashboard-state {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px;
+    color: var(--dash-text);
+    background: var(--dash-bg);
+    text-align: center;
+}
+
+.dashboard-state p {
+    color: var(--dash-muted);
+    font-size: 13px;
+}
+
+.dashboard-state h2 {
+    font-family: Georgia, serif;
+}
+
+.dashboard-spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid #eaded8;
+    border-top-color: var(--dash-red);
+    border-radius: 50%;
+    animation: dashboard-spin 0.8s linear infinite;
+}
+
+.dashboard-primary-button {
+    padding: 12px 20px;
+    border-radius: 7px;
+    color: white;
+    background: var(--dash-red);
+    font-size: 12px;
+}
+
+@keyframes dashboard-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .dashboard-header {
+        flex-wrap: wrap;
+        padding: 14px 0;
+    }
+
+    .dashboard-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--dash-border);
+    }
+
+    .dashboard-layout {
+        grid-template-columns: minmax(220px, 0.9fr) minmax(280px, 1.1fr);
+    }
+
+    .dashboard-right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .dashboard-craft-card {
+        grid-row: span 2;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .dashboard-page {
+        padding: 0 14px;
+    }
+
+    .dashboard-header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .dashboard-header-right {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-nav {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin-top: 15px;
+    }
+
+    .dashboard-left,
+    .dashboard-middle,
+    .dashboard-right {
+        grid-column: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard-welcome {
+        min-height: 160px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-progress-content {
+        gap: 13px;
+    }
+
+    .dashboard-progress-circle {
+        width: 95px;
+        height: 95px;
+    }
+
+    .dashboard-progress-circle::before {
+        width: 75px;
+        height: 75px;
+    }
+
+    .dashboard-progress-circle strong {
+        font-size: 20px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .dashboard-last-order {
+        grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    .dashboard-last-order-visual {
+        min-height: 75px;
+    }
+
+    .dashboard-last-order-visual span {
+        font-size: 38px;
+    }
+
+    .dashboard-progress-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-nav {
+        gap: 10px;
+    }
+
+    .dashboard-nav a {
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   PIZZA PETE'S — BEIGE LUXURY EDITION
+========================================= */
+
+:root {
+    --dash-bg: #eee3d1;
+    --dash-white: #fbf5e9;
+    --dash-red: #a85b43;
+    --dash-red-dark: #824331;
+    --dash-text: #493326;
+    --dash-muted: #907b68;
+    --dash-border: #dfcdb5;
+    --dash-cream: #f6eddf;
+}
+
+/* BACKGROUND */
+
+.dashboard-page {
+    background: linear-gradient(135deg, #f4eadb, #e9dac5, #f5ebdc) !important;
+    color: #493326;
+    font-family: "Georgia", "Times New Roman", serif;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    background: rgba(244, 234, 219, 0.92);
+    border-bottom: 1px solid #ddc8ad;
+    backdrop-filter: blur(12px);
+}
+
+.dashboard-brand,
+.dashboard-user-name strong {
+    color: #493326;
+}
+
+.dashboard-nav a {
+    color: #735b47;
+    transition: color .3s, transform .3s;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a.active {
+    color: #a85b43;
+    transform: translateY(-2px);
+}
+
+/* CARDS */
+
+.dashboard-card,
+.dashboard-craft-card,
+.dashboard-account-link {
+    background: linear-gradient(145deg, #fffaf1, #f5ead9);
+    border: 1px solid #e0cbb0;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(91, 60, 35, .07);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.dashboard-card:hover,
+.dashboard-craft-card:hover,
+.dashboard-account-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(91, 60, 35, .13);
+}
+
+.dashboard-card-label,
+.dashboard-kicker {
+    color: #a47745;
+}
+
+/* WELCOME */
+
+.dashboard-welcome {
+    background:
+        radial-gradient(circle at 95% 10%, rgba(202, 158, 103, .20), transparent 35%),
+        linear-gradient(135deg, #fff9ed, #edddc5);
+    border: 1px solid #dec5a5;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(91, 60, 35, .08);
+}
+
+.dashboard-welcome h1 {
+    color: #493326;
+}
+
+.dashboard-welcome h2 {
+    color: #a85b43;
+}
+
+.dashboard-welcome p {
+    color: #826d5a;
+}
+
+/* ROYAL CLUB */
+
+.dashboard-royal-card {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255, 226, 174, .22), transparent 30%),
+        linear-gradient(135deg, #755039, #402b21);
+    border: 1px solid #c59b62;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(64, 43, 33, .20);
+}
+
+.dashboard-royal-points strong,
+.dashboard-royal-points span,
+.dashboard-royal-crown {
+    color: #f2d39b;
+}
+
+/* ORDER */
+
+.dashboard-last-order-visual {
+    background: linear-gradient(135deg, #f3e4ce, #e8d3b7);
+}
+
+.dashboard-last-order-info h3 {
+    color: #493326;
+}
+
+.dashboard-last-order-info > strong {
+    color: #a85b43;
+}
+
+/* PROGRESS */
+
+.dashboard-progress-circle {
+    background: conic-gradient(
+        #b68a53 0%,
+        #b68a53 var(--progress, 0%),
+        #e6d8c5 var(--progress, 0%),
+        #e6d8c5 100%
+    );
+}
+
+.dashboard-progress-circle::before {
+    background: #fff8ed;
+}
+
+.dashboard-progress-circle strong,
+.dashboard-progress-text > strong {
+    color: #9b6741;
+}
+
+/* TRACKING */
+
+.dashboard-tracking-content {
+    background: #f1e5d3;
+    border: 1px solid #e2cfb6;
+}
+
+/* REWARDS */
+
+.dashboard-reward-row {
+    border-bottom: 1px solid #eadcc9;
+}
+
+.dashboard-reward-row strong {
+    color: #493326;
+}
+
+.dashboard-reward-available {
+    color: #416747;
+    background: #e3eddf;
+}
+
+.dashboard-reward-unavailable {
+    color: #806b5b;
+    background: #eee4d7;
+}
+
+/* PIZZA CRAFT */
+
+.dashboard-pizza-visual {
+    background: radial-gradient(circle, #fff7e7, #ead7ba);
+}
+
+.dashboard-pizza {
+    box-shadow:
+        0 5px 0 #a66e36,
+        0 15px 25px rgba(90, 53, 20, .20);
+    animation: pizza-float 4s ease-in-out infinite;
+}
+
+.dashboard-craft-button,
+.dashboard-primary-button {
+    color: #fff8ed;
+    background: linear-gradient(135deg, #ad6248, #813f30);
+    border-radius: 10px;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.dashboard-craft-button:hover,
+.dashboard-primary-button:hover {
+    background: linear-gradient(135deg, #bd7659, #914b39);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(129, 63, 48, .22);
+}
+
+/* HISTORY */
+
+.dashboard-history-row {
+    border-bottom: 1px solid #eadcc9;
+}
+
+/* ACCOUNT */
+
+.dashboard-account-link > span:first-child {
+    color: #986746;
+    background: #efe0ca;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    border-top: 1px solid #ddc8ad;
+    color: #907b68;
+}
+
+/* ANIMATIONS */
+
+@keyframes dashboard-appear {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pizza-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-12deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(-7deg);
+    }
+}
+
+.dashboard-welcome,
+.dashboard-royal-card,
+.dashboard-layout > .dashboard-column,
+.dashboard-footer {
+    animation: dashboard-appear .8s ease both;
+}
+
+.dashboard-layout > .dashboard-column:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.dashboard-layout > .dashboard-column:nth-child(3) {
+    animation-delay: .24s;
+}
+
+/* BUTTONS AND LINKS */
+
+.dashboard-page a {
+    transition: color .3s ease;
+}
+
+.dashboard-page button {
+    transition: all .3s ease;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .dashboard-card,
+    .dashboard-craft-card,
+    .dashboard-welcome,
+    .dashboard-royal-card {
+        border-radius: 15px;
+    }
+
+    .dashboard-card:hover,
+    .dashboard-craft-card:hover,
+    .dashboard-account-link:hover {
+        transform: none;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
